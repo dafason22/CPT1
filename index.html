@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerebral Palsy Tanzania (CPT) | Empowering Children, Supporting Families</title>
+<meta name="description" content="Cerebral Palsy Tanzania (CPT) is a non-governmental organization supporting children with cerebral palsy and cognitive disabilities and their families across Tanzania.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%231f8a4c'/%3E%3Cpath d='M50 72c-22-13-30-22-30-34 0-9 7-15 15-15 6 0 11 3 15 8 4-5 9-8 15-8 8 0 15 6 15 15 0 12-8 21-30 34z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+:root{
+  --g:#1f8a4c;--g2:#4fb477;--gdark:#103d2a;--accent:#f08a24;--gold:#f5c542;
+  --ink:#24323a;--muted:#5f6b73;--soft:#f2f9f4;
+}
+html{scroll-behavior:smooth}
+body{color:var(--ink);background:#fff;overflow-x:hidden}
+::selection{background:var(--g);color:#fff}
+img{display:block;max-width:100%}
+
+/* PRELOADER */
+#preloader{position:fixed;inset:0;background:linear-gradient(135deg,var(--g2),var(--g));display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;transition:opacity .7s}
+#preloader .ring{width:70px;height:70px;border:5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#preloader p{color:#fff;font-weight:700;margin-top:18px;letter-spacing:3px;font-size:.85rem}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;padding:12px 6%;display:flex;justify-content:space-between;align-items:center;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);box-shadow:0 3px 18px rgba(0,0,0,.06)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-text b{font-size:1.05rem;color:var(--ink);display:block;line-height:1.15}
+.brand-text small{font-size:.64rem;color:var(--g);font-weight:700;letter-spacing:2px;text-transform:uppercase}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center}
+nav ul a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.9rem;position:relative;transition:.3s}
+nav ul a:not(.btn-donate)::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2.5px;background:var(--g);border-radius:3px;transition:.3s}
+nav ul a:not(.btn-donate):hover{color:var(--g)}
+nav ul a:not(.btn-donate):hover::after{width:100%}
+.btn-donate{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff!important;padding:10px 26px;border-radius:50px;font-weight:600;box-shadow:0 6px 16px rgba(31,138,76,.35);transition:.3s}
+.btn-donate:hover{transform:translateY(-3px)}
+#hamburger{display:none;font-size:1.5rem;background:none;border:none;cursor:pointer;color:var(--ink)}
+
+/* HERO */
+header{min-height:100vh;display:flex;align-items:center;position:relative;padding:130px 6% 80px;background:url('image/hero.jpg') center 30%/cover no-repeat}
+header::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,35,25,.92) 15%,rgba(16,61,42,.70) 60%,rgba(31,138,76,.25))}
+.hero-inner{position:relative;z-index:2;max-width:660px;color:#fff}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);padding:7px 20px;border-radius:50px;font-size:.78rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:26px;animation:fadeUp .8s both}
+h1{font-size:clamp(2.2rem,5.2vw,3.7rem);font-weight:800;line-height:1.14;animation:fadeUp .8s .15s both}
+h1 .hl{color:var(--gold)}
+.hero-inner p{font-size:1.08rem;opacity:.93;margin:24px 0 36px;line-height:1.75;animation:fadeUp .8s .3s both}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .8s .45s both}
+.btn{padding:15px 34px;border-radius:50px;font-weight:600;text-decoration:none;transition:.3s;font-size:.98rem;display:inline-block;cursor:pointer;border:none}
+.btn-solid{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.btn-solid:hover{transform:translateY(-4px)}
+.btn-ghost{border:2px solid #fff;color:#fff;background:transparent}
+.btn-ghost:hover{background:#fff;color:var(--ink);transform:translateY(-4px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:90px 6%}
+.sec-title{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;text-align:center;margin-bottom:14px}
+.sec-title .hl{color:var(--g)}
+.sec-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 54px;line-height:1.75}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;max-width:1160px;margin:0 auto}
+.about-photo{position:relative}
+.about-photo img{border-radius:26px;width:100%;height:500px;object-fit:cover;box-shadow:0 25px 55px rgba(0,0,0,.18)}
+.exp-badge{position:absolute;bottom:-24px;right:-14px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-radius:22px;padding:20px 28px;text-align:center;box-shadow:0 15px 35px rgba(31,138,76,.4)}
+.exp-badge b{font-size:1.9rem;display:block}
+.exp-badge span{font-size:.8rem;opacity:.95}
+.about-text h3{font-size:1.8rem;margin-bottom:18px;line-height:1.3}
+.about-text h3 .hl{color:var(--g)}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:16px}
+.check-list{list-style:none;margin:20px 0 10px}
+.check-list li{display:flex;gap:12px;align-items:center;padding:8px 0;font-weight:500}
+.check-list svg{flex:none}
+
+/* MISSION / VISION / VALUES */
+#mission{background:var(--soft)}
+.mv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;max-width:1160px;margin:0 auto 40px}
+.mv-card{background:#fff;border-radius:24px;padding:36px;box-shadow:0 8px 26px rgba(0,0,0,.06);border-top:5px solid var(--g)}
+.mv-card.v{border-top-color:var(--accent)}
+.mv-card h4{font-size:1.25rem;margin-bottom:12px}
+.mv-card p{color:var(--muted);line-height:1.8}
+.values{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:1000px;margin:0 auto}
+.val{background:#fff;border:2px solid #dcefe3;border-radius:50px;padding:11px 24px;font-weight:600;font-size:.92rem;color:var(--gdark)}
+.val small{font-weight:400;color:var(--muted)}
+
+/* PROGRAMS */
+.prog-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;max-width:1160px;margin:0 auto}
+.prog-card{flex:0 1 350px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.08);transition:.4s}
+.prog-card:hover{transform:translateY(-10px);box-shadow:0 20px 45px rgba(0,0,0,.14)}
+.prog-card .img-wrap{height:200px;overflow:hidden}
+.prog-card img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.prog-card:hover img{transform:scale(1.08)}
+.prog-body{padding:24px 26px 28px}
+.tag{font-size:.7rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:5px 14px;border-radius:50px;background:#e2f4e8;color:var(--g)}
+.tag.o{background:#fff0dd;color:#c46a0a}.tag.b{background:#e3f0ff;color:#2d78c4}
+.prog-body h4{margin:14px 0 10px;font-size:1.15rem}
+.prog-body p{color:var(--muted);font-size:.9rem;line-height:1.7}
+
+/* STATS */
+#impact{background:linear-gradient(135deg,var(--gdark),var(--g));color:#fff;text-align:center;position:relative;overflow:hidden}
+#impact::before,#impact::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+#impact::before{width:340px;height:340px;top:-120px;left:-90px}
+#impact::after{width:280px;height:280px;bottom:-110px;right:-70px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:40px;max-width:1000px;margin:0 auto;position:relative;z-index:2}
+.stat .num{font-size:3rem;font-weight:800}
+.stat .lbl{margin-top:6px;opacity:.94;font-weight:500;font-size:.95rem}
+.impact-note{position:relative;z-index:2;margin-top:44px;opacity:.85;font-size:.9rem}
+
+/* LEADERSHIP */
+.lead-grid{display:grid;grid-template-columns:380px 1fr;gap:60px;align-items:center;max-width:1050px;margin:0 auto}
+.lead-photo img{width:100%;height:520px;object-fit:cover;object-position:top;border-radius:26px;box-shadow:0 25px 55px rgba(0,0,0,.18)}
+.lead-text .role{color:var(--g);font-weight:700;letter-spacing:2px;font-size:.78rem;text-transform:uppercase}
+.lead-text h3{font-size:2rem;margin:8px 0 18px}
+.lead-text p{color:var(--muted);line-height:1.85;margin-bottom:14px}
+.lead-text blockquote{border-left:4px solid var(--g);padding:6px 0 6px 20px;margin:22px 0;font-style:italic;color:var(--ink);line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chips span{background:#e2f4e8;color:var(--gdark);font-size:.82rem;font-weight:500;padding:7px 16px;border-radius:50px}
+
+/* VOICES */
+#voices{background:var(--soft)}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;max-width:960px;margin:0 auto}
+.story-card{background:#fff;border-radius:24px;padding:36px;box-shadow:0 8px 26px rgba(0,0,0,.06);border-top:5px solid var(--g)}
+.story-card .quote{font-size:2.6rem;color:var(--g);line-height:1;font-weight:800}
+.story-card p{color:var(--muted);font-style:italic;line-height:1.85;margin:10px 0 20px}
+.story-card b{display:block;font-size:.95rem}
+.story-card small{color:var(--muted)}
+
+/* PARTNERS */
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.p-card{background:#fff;border:2px solid #e3f1e8;border-radius:20px;padding:26px}
+.p-card h4{color:var(--g);margin-bottom:10px;font-size:1.02rem}
+.p-card p{color:var(--muted);font-size:.9rem;line-height:1.75}
+
+/* GALLERY */
+#gallery{background:var(--soft)}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1160px;margin:0 auto}
+.gal-item{border-radius:20px;overflow:hidden;height:280px;cursor:pointer}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:.55s}
+.gal-item:hover img{transform:scale(1.08)}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:3000;padding:20px;cursor:zoom-out}
+#lightbox.on{display:flex}
+#lightbox img{max-height:92vh;border-radius:12px}
+
+/* DONATE */
+#donate{background:linear-gradient(135deg,var(--gdark),#1b5e3f);color:#fff}
+#donate .sec-title{color:#fff}
+.don-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;max-width:1050px;margin:0 auto;align-items:center}
+.don-text .lead{opacity:.92;line-height:1.8;margin-bottom:26px}
+.amts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.dbox{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 22px;cursor:pointer;transition:.3s;font-weight:700;font-size:1.05rem}
+.dbox:hover,.dbox.active{background:var(--gold);border-color:var(--gold);color:var(--gdark)}
+.how{background:rgba(255,255,255,.08);border-radius:18px;padding:22px 26px;line-height:1.9;font-size:.95rem}
+.how b{color:var(--gold)}
+.lipa{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.lipa strong{font-size:1.7rem;letter-spacing:2px}
+.copy-btn{background:var(--gold);color:var(--gdark);border:none;font-weight:700;border-radius:50px;padding:8px 20px;cursor:pointer;font-size:.85rem}
+.pay-card{background:#fff;border-radius:26px;padding:18px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.35);max-width:360px;margin:0 auto}
+.pay-card img{border-radius:16px;width:100%}
+.pay-card p{color:var(--muted);font-size:.82rem;margin-top:12px}
+.secure{margin-top:20px;font-size:.82rem;opacity:.75}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;max-width:1080px;margin:0 auto}
+.c-info h3{font-size:1.6rem;margin-bottom:8px}
+.c-info>p{color:var(--muted);line-height:1.8;margin-bottom:26px}
+.c-line{display:flex;gap:16px;align-items:flex-start;margin:20px 0}
+.c-line .ic{width:48px;height:48px;flex:none;border-radius:14px;background:#e2f4e8;display:flex;justify-content:center;align-items:center}
+.c-line b{display:block;font-size:.95rem}
+.c-line span,.c-line a{color:var(--muted);font-size:.92rem;text-decoration:none;word-break:break-word}
+.c-line a:hover{color:var(--g)}
+form input,form textarea,form select{width:100%;padding:15px 18px;margin-bottom:16px;border:2px solid #e8eeea;border-radius:14px;font-size:.95rem;font-family:inherit;transition:.3s;background:#fff;color:var(--ink)}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 4px rgba(31,138,76,.12)}
+form button{width:100%}
+
+/* FOOTER */
+footer{background:#0f2219;color:#fff;padding:60px 6% 30px}
+.foot-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px}
+.foot-grid h5{font-size:1rem;margin-bottom:18px;letter-spacing:1px;text-transform:uppercase;color:var(--g2)}
+.foot-grid p,.foot-grid a{color:#b3c4ba;font-size:.92rem;line-height:1.8;text-decoration:none;display:block;margin-bottom:8px;transition:.3s}
+.foot-grid a:hover{color:#fff;padding-left:5px}
+.copyright{text-align:center;margin-top:50px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#8aa095;font-size:.82rem}
+
+.reveal{opacity:0;transform:translateY(50px);transition:.8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  #hamburger{display:block}
+  nav ul{position:fixed;top:68px;right:-105%;flex-direction:column;background:#fff;width:78%;height:calc(100vh - 68px);padding:45px 0;gap:28px;transition:.45s;box-shadow:-6px 0 30px rgba(0,0,0,.08);justify-content:flex-start}
+  nav ul.open{right:0}
+  .about-grid,.contact-grid,.lead-grid,.don-grid{grid-template-columns:1fr}
+  .lead-photo{max-width:380px;margin:0 auto}
+  .foot-grid{grid-template-columns:1fr;gap:36px}
+  .exp-badge{right:10px;bottom:-20px;padding:14px 20px}
+  .about-photo img{height:380px}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader">
+  <div class="ring"></div>
+  <p>CEREBRAL PALSY TANZANIA</p>
+</div>
+
+<nav id="navbar">
+  <a class="brand" href="#home">
+    <svg width="46" height="46" viewBox="0 0 100 100" fill="none">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fb477"/><stop offset="1" stop-color="#1f8a4c"/></linearGradient></defs>
+      <circle cx="50" cy="50" r="47" fill="url(#lg)"/>
+      <path d="M50 72c-22-13-30-22-30-34 0-9 7-15 15-15 6 0 11 3 15 8 4-5 9-8 15-8 8 0 15 6 15 15 0 12-8 21-30 34z" fill="#fff"/>
+      <circle cx="50" cy="34" r="7" fill="#1f8a4c"/>
+      <path d="M41 58c0-8 4-13 9-13s9 5 9 13v6H41z" fill="#1f8a4c"/>
+    </svg>
+    <div class="brand-text"><b>Cerebral Palsy Tanzania</b><small>CPT • NGO</small></div>
+  </a>
+  <ul id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#donate" class="btn-donate">Donate Now</a></li>
+  </ul>
+  <button id="hamburger" aria-label="Menu">☰</button>
+</nav>
+
+<header id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">Non-Governmental Organization • Since 2017</div>
+    <h1>Empowering Children,<br><span class="hl">Supporting Families,</span><br>Transforming Communities</h1>
+    <p>We stand with children living with cerebral palsy and other cognitive disabilities, and with the families who care for them, across Tanzania. Every child deserves to live with dignity and inclusion.</p>
+    <div class="hero-btns">
+      <a href="#donate" class="btn btn-solid">Donate Today</a>
+      <a href="#programs" class="btn btn-ghost">Our Programs</a>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="image/image3.jpeg" alt="A mother feeding her child during a CPT family event" style="object-position:center 40%">
+      <div class="exp-badge"><b>2017</b><span>Founded in Dar es Salaam</span></div>
+    </div>
+    <div class="about-text">
+      <h3>Who We <span class="hl">Are</span></h3>
+      <p><b>Cerebral Palsy Tanzania (CPT)</b> is a non-governmental organization founded in 2017 and officially registered in March 2025. It was established to address critical gaps in support for children with cerebral palsy and their families. We work nationwide, except Zanzibar.</p>
+      <p>Thousands of families still struggle in isolation, face stigma and find it hard to reach specialised care. CPT exists to change that.</p>
+      <ul class="check-list">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#1f8a4c"/><path d="M7 12.5l3.2 3L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Awareness that fights stigma</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#1f8a4c"/><path d="M7 12.5l3.2 3L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Training and support for parents and caregivers</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#1f8a4c"/><path d="M7 12.5l3.2 3L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Access to medical care and therapy</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#1f8a4c"/><path d="M7 12.5l3.2 3L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Wheelchairs, walking frames and other assistive devices</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#1f8a4c"/><path d="M7 12.5l3.2 3L17 9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Policy advocacy for real inclusion</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="mission" class="reveal">
+  <h2 class="sec-title">Our <span class="hl">Mission &amp; Vision</span></h2>
+  <p class="sec-sub">What guides everything we do.</p>
+  <div class="mv-grid">
+    <div class="mv-card">
+      <h4>Our Mission</h4>
+      <p>To raise awareness, advocate for inclusion, and provide comprehensive support to families of children with cerebral palsy and other cognitive disabilities, creating a more inclusive society where every child can thrive.</p>
+    </div>
+    <div class="mv-card v">
+      <h4>Our Vision</h4>
+      <p>A Tanzania where children with cerebral palsy and cognitive disabilities are valued, included, and empowered to reach their full potential.</p>
+    </div>
+  </div>
+  <div class="values">
+    <div class="val">Dignity</div>
+    <div class="val">Inclusion</div>
+    <div class="val">Empowerment</div>
+    <div class="val">Advocacy</div>
+    <div class="val">Compassion</div>
+    <div class="val">Excellence</div>
+  </div>
+</section>
+
+<section id="programs" class="reveal">
+  <h2 class="sec-title">Our <span class="hl">Programs</span></h2>
+  <p class="sec-sub">Five program areas that meet the needs of children with cerebral palsy and their families across Tanzania.</p>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="img-wrap"><img src="image/image1.jpeg" alt="Families gathered at a CPT community event"></div>
+      <div class="prog-body">
+        <span class="tag">Awareness</span>
+        <h4>Awareness &amp; Advocacy</h4>
+        <p>Annual World CP Day celebrations, media campaigns, school and community education, and materials in Kiswahili and local languages, all to change how Tanzanians see cerebral palsy.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="img-wrap"><img src="image/image3.jpeg" alt="A caregiver feeding a child" style="object-position:center 40%"></div>
+      <div class="prog-body">
+        <span class="tag o">Families</span>
+        <h4>Family Support &amp; Caregiver Education</h4>
+        <p>Parent and caregiver training, home-based care demonstrations, peer support networks, emotional support, and income-generation skills for families.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="img-wrap"><img src="image/image2.jpeg" alt="A CPT team member registering a mother and baby at a medical camp"></div>
+      <div class="prog-body">
+        <span class="tag b">Health</span>
+        <h4>Medical &amp; Therapeutic Services</h4>
+        <p>Medical camps and screening in underserved areas, physiotherapy and occupational therapy, and links to specialists through partners such as MOI, KCMC and CCBRT.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="img-wrap"><img src="image/hero.jpg" alt="CPT team and supporters at Cerebral Palsy Day" style="object-position:center 30%"></div>
+      <div class="prog-body">
+        <span class="tag">Policy</span>
+        <h4>Policy Advocacy &amp; Systems Change</h4>
+        <p>Working with the Ministries of Health, Education and Social Welfare and local authorities so that inclusion policies are actually put into practice.</p>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="img-wrap"><img src="image/image5.jpeg" alt="A child using a wheelchair at home" style="object-position:center 25%"></div>
+      <div class="prog-body">
+        <span class="tag o">Resources</span>
+        <h4>Resource Mobilization &amp; Distribution</h4>
+        <p>Wheelchairs, walking frames and other assistive devices, nutritional support for vulnerable families, and an emergency support fund.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="reveal">
+  <div class="stats-grid">
+    <div class="stat"><div class="num" data-target="5000" data-suffix="+">0</div><div class="lbl">Children &amp; families reached every year</div></div>
+    <div class="stat"><div class="num" data-target="3000" data-suffix="+">0</div><div class="lbl">Children helped to get medical consultations</div></div>
+    <div class="stat"><div class="num" data-target="1500" data-suffix="+">0</div><div class="lbl">Parents &amp; caregivers trained</div></div>
+    <div class="stat"><div class="num" data-target="500" data-suffix="+">0</div><div class="lbl">Mobility aids &amp; assistive devices given out</div></div>
+  </div>
+  <p class="impact-note">Figures from the CPT Organization Profile 2025.</p>
+</section>
+
+<section id="leadership" class="reveal">
+  <h2 class="sec-title">Meet Our <span class="hl">Leader</span></h2>
+  <p class="sec-sub">A mother's journey that became a national movement.</p>
+  <div class="lead-grid">
+    <div class="lead-photo"><img src="image/executive-director.jpg" alt="Ms. Tayana Tibenda, Founder and Executive Director of CPT"></div>
+    <div class="lead-text">
+      <div class="role">Founder &amp; Executive Director</div>
+      <h3>Ms. Tayana Tibenda</h3>
+      <p>Tayana is an advocate, social entrepreneur and mother of a child living with cerebral palsy. She knows first-hand the stigma, the limited access to medical care and the barriers to education that families face.</p>
+      <p>Under her leadership, CPT has grown from a grassroots initiative into a recognised voice in Tanzania's disability rights landscape.</p>
+      <blockquote>Transforming personal struggles into a powerful platform for advocacy and support.</blockquote>
+      <div class="chips">
+        <span>Community advocacy</span><span>Disability rights &amp; inclusion</span><span>Healthcare system navigation</span><span>Policy dialogue</span><span>Media &amp; public speaking</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voices" class="reveal">
+  <h2 class="sec-title">Voices of <span class="hl">Hope</span></h2>
+  <p class="sec-sub">What families and partners say about our work.</p>
+  <div class="story-grid">
+    <div class="story-card">
+      <div class="quote">&ldquo;</div>
+      <p>CPT transformed our understanding of what was possible for our son. Today, he's not just surviving, he's thriving in school and inspiring other children in our community.</p>
+      <b>A CPT parent</b><small>Family supported by CPT</small>
+    </div>
+    <div class="story-card">
+      <div class="quote">&ldquo;</div>
+      <p>CPT has emerged as one of Tanzania's most effective advocates for children with disabilities, bringing visibility to previously overlooked communities.</p>
+      <b>National Disability Forum</b><small>2024</small>
+    </div>
+  </div>
+</section>
+
+<section id="partners" class="reveal">
+  <h2 class="sec-title">Our <span class="hl">Partners</span></h2>
+  <p class="sec-sub">We cannot do this alone. These partnerships help us reach more children.</p>
+  <div class="partner-grid">
+    <div class="p-card"><h4>Healthcare Partners</h4><p>MOI, KCMC, CCBRT, Bugando Medical Centre, regional hospitals and private healthcare providers.</p></div>
+    <div class="p-card"><h4>Government Partners</h4><p>Ministry of Health, Ministry of Education, Ministry of Social Welfare, and regional and district councils.</p></div>
+    <div class="p-card"><h4>Development Partners</h4><p>International NGOs, donor organizations, research institutions and advocacy networks.</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="reveal">
+  <h2 class="sec-title">Our <span class="hl">Gallery</span></h2>
+  <p class="sec-sub">Moments from our events, medical camps and family visits.</p>
+  <div class="gal-grid">
+    <div class="gal-item"><img src="image/hero.jpg" alt="CPT team with a child at Cerebral Palsy Day"></div>
+    <div class="gal-item"><img src="image/image1.jpeg" alt="Families gathered at a CPT event"></div>
+    <div class="gal-item"><img src="image/image2.jpeg" alt="Registration at a CPT medical camp"></div>
+    <div class="gal-item"><img src="image/image3.jpeg" alt="Caregivers and children at a CPT event" style="object-position:center 40%"></div>
+    <div class="gal-item"><img src="image/image5.jpeg" alt="A child in a wheelchair at home" style="object-position:center 25%"></div>
+  </div>
+</section>
+<div id="lightbox"><img alt=""></div>
+
+<section id="donate" class="reveal">
+  <h2 class="sec-title">Give Today, <span style="color:var(--gold)">Change a Life</span></h2>
+  <div class="don-grid">
+    <div class="don-text">
+      <p class="lead">Your gift helps us train caregivers, run medical camps and provide wheelchairs and other assistive devices to children with cerebral palsy. Choose any amount and pay by M-Pesa Lipa Number, from any mobile network or bank.</p>
+      <div class="amts">
+        <div class="dbox" data-amt="5,000">5,000</div>
+        <div class="dbox active" data-amt="20,000">20,000</div>
+        <div class="dbox" data-amt="50,000">50,000</div>
+        <div class="dbox" data-amt="100,000">100,000</div>
+      </div>
+      <div class="how">
+        <b>How to donate</b><br>
+        1. Scan the QR code, or dial your mobile network's Lipa Namba menu.<br>
+        2. Enter the Lipa Number below.<br>
+        3. Check that the name shows <b>CEREBRAL PALSY TANZANIA</b>, then enter <span id="amtShow">20,000</span> TZS (or any amount) and confirm.
+        <div class="lipa"><strong id="lipaNo">68099498</strong><button class="copy-btn" id="copyBtn" type="button">Copy number</button></div>
+      </div>
+      <div class="secure">Questions about your donation? Call or WhatsApp 0795 539 821.</div>
+    </div>
+    <div class="pay-card">
+      <img src="image/payment-qr.jpg" alt="M-Pesa Lipa Number 68099498, Cerebral Palsy Tanzania, QR code">
+      <p>Scan with your mobile money app to pay Cerebral Palsy Tanzania</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <h2 class="sec-title">Get in <span class="hl">Touch</span></h2>
+  <p class="sec-sub">Want to volunteer, partner with us, or ask for support for your child? Reach out anytime.</p>
+  <div class="contact-grid">
+    <div class="c-info">
+      <h3>Contact Information</h3>
+      <p>Send us a message or call us directly. We will get back to you as soon as we can.</p>
+      <div class="c-line">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" stroke="#1f8a4c" stroke-width="1.8"/><circle cx="12" cy="10" r="2.6" stroke="#1f8a4c" stroke-width="1.8"/></svg></div>
+        <div><b>Our Office</b><span>Block 54, Mikocheni B, Coca Cola Road, Dar es Salaam, Tanzania</span></div>
+      </div>
+      <div class="c-line">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A15 15 0 013 6a2 2 0 012-2z" stroke="#1f8a4c" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <div><b>Phone / WhatsApp</b><a href="tel:+255795539821">0795 539 821</a></div>
+      </div>
+      <div class="c-line">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#1f8a4c" stroke-width="1.8"/><path d="M3.5 7l8.5 6 8.5-6" stroke="#1f8a4c" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <div><b>Email</b><a href="mailto:celebralpalsytanzania@gmail.com">celebralpalsytanzania@gmail.com</a></div>
+      </div>
+      <div class="c-line">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#1f8a4c" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="#1f8a4c" stroke-width="1.6"/></svg></div>
+        <div><b>Where we work</b><span>Nationwide, except Zanzibar</span></div>
+      </div>
+    </div>
+    <form id="contactForm">
+      <input type="text" id="fName" placeholder="Your full name" required>
+      <input type="email" id="fEmail" placeholder="Your email address" required>
+      <input type="tel" id="fPhone" placeholder="Phone number (optional)">
+      <select id="fType" required>
+        <option value="">I would like to...</option>
+        <option>Make a donation</option>
+        <option>Become a volunteer</option>
+        <option>Discuss a partnership</option>
+        <option>Get support for my child</option>
+        <option>Ask a question</option>
+      </select>
+      <textarea id="fMsg" rows="4" placeholder="Your message..." required></textarea>
+      <button type="submit" class="btn btn-solid" id="sendBtn">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="#home" style="margin-bottom:16px">
+        <svg width="46" height="46" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="47" fill="#1f8a4c"/>
+          <path d="M50 72c-22-13-30-22-30-34 0-9 7-15 15-15 6 0 11 3 15 8 4-5 9-8 15-8 8 0 15 6 15 15 0 12-8 21-30 34z" fill="#fff"/>
+          <circle cx="50" cy="34" r="7" fill="#1f8a4c"/>
+          <path d="M41 58c0-8 4-13 9-13s9 5 9 13v6H41z" fill="#1f8a4c"/>
+        </svg>
+        <div class="brand-text"><b style="color:#fff">Cerebral Palsy Tanzania</b><small>CPT • NGO</small></div>
+      </a>
+      <p>A non-governmental organization supporting children with cerebral palsy and other cognitive disabilities, and their families, across Tanzania. Every child deserves to live with dignity and inclusion.</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <a href="#about">About Us</a>
+      <a href="#programs">Programs</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#donate">Donate</a>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p>Block 54, Mikocheni B,<br>Coca Cola Road, Dar es Salaam</p>
+      <a href="tel:+255795539821">0795 539 821</a>
+      <a href="mailto:celebralpalsytanzania@gmail.com">celebralpalsytanzania@gmail.com</a>
+    </div>
+  </div>
+  <div class="copyright">&copy; 2025 Cerebral Palsy Tanzania (CPT). All rights reserved.</div>
+</footer>
+
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const p = document.getElementById('preloader');
+    p.style.opacity = '0';
+    setTimeout(() => p.remove(), 700);
+  }, 600);
+});
+
+const ham = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const num = entry.target;
+    const target = +num.dataset.target;
+    const suffix = num.dataset.suffix || '';
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(target / 90));
+    const tick = () => {
+      cur += step;
+      if (cur >= target) cur = target;
+      num.textContent = cur.toLocaleString() + (cur === target ? suffix : '');
+      if (cur < target) requestAnimationFrame(tick);
+    };
+    tick();
+    counterObs.unobserve(num);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.num').forEach(n => counterObs.observe(n));
+
+const dboxes = document.querySelectorAll('.dbox');
+const amtShow = document.getElementById('amtShow');
+dboxes.forEach(b => b.addEventListener('click', () => {
+  dboxes.forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  amtShow.textContent = b.dataset.amt;
+}));
+
+document.getElementById('copyBtn').addEventListener('click', e => {
+  const btn = e.currentTarget;
+  const no = document.getElementById('lipaNo').textContent;
+  const done = () => { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy number', 1800); };
+  if (navigator.clipboard) navigator.clipboard.writeText(no).then(done, done); else done();
+});
+
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img');
+document.querySelectorAll('.gal-item img').forEach(img => img.addEventListener('click', () => {
+  lbImg.src = img.src; lb.classList.add('on');
+}));
+lb.addEventListener('click', () => lb.classList.remove('on'));
+
+// Opens the visitor's email app with the message ready to send
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const body = 'Name: ' + v('fName') + '\nEmail: ' + v('fEmail') + '\nPhone: ' + v('fPhone') + '\n\n' + v('fMsg');
+  window.location.href = 'mailto:celebralpalsytanzania@gmail.com?subject=' + encodeURIComponent(v('fType') + ' - ' + v('fName')) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
